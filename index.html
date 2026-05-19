@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SDM Print</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+  background:#050505;
+  color:white;
+}
+
+header{
+  width:100%;
+  padding:20px 40px;
+  background:#000;
+  border-bottom:1px solid rgba(255,0,0,.2);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo h1{
+  font-size:52px;
+  font-weight:900;
+}
+
+.logo span{
+  color:#e11d1d;
+}
+
+.logo p{
+  color:#777;
+  margin-top:5px;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  font-size:12px;
+}
+
+.contact{
+  background:linear-gradient(to right,#dc2626,#7f1d1d);
+  padding:15px 25px;
+  border-radius:20px;
+}
+
+.contact small{
+  opacity:.7;
+  text-transform:uppercase;
+}
+
+.contact h2{
+  margin-top:5px;
+}
+
+.container{
+  max-width:1400px;
+  margin:auto;
+  padding:30px;
+  display:grid;
+  grid-template-columns:380px 1fr;
+  gap:30px;
+}
+
+.sidebar,
+.preview{
+  background:#101010;
+  border:1px solid #222;
+  border-radius:30px;
+  padding:30px;
+}
+
+.sidebar h2{
+  font-size:40px;
+  line-height:1.1;
+}
+
+.sidebar p{
+  color:#777;
+  margin-top:15px;
+  margin-bottom:30px;
+}
+
+.upload{
+  border:2px dashed rgba(255,0,0,.4);
+  border-radius:30px;
+  height:240px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  background:#151515;
+  margin-bottom:30px;
+  transition:.3s;
+}
+
+.upload:hover{
+  border-color:#e11d1d;
+}
+
+.upload-content{
+  text-align:center;
+}
+
+.upload-content div{
+  font-size:70px;
+}
+
+.upload-content h3{
+  font-size:30px;
+}
+
+.upload-content p{
+  margin-top:10px;
+}
+
+input[type=file]{
+  display:none;
+}
+
+.section-title{
+  font-size:24px;
+  font-weight:bold;
+  margin-bottom:20px;
+}
+
+.orientation{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+  margin-bottom:30px;
+}
+
+.orientation button{
+  padding:18px;
+  border:none;
+  border-radius:20px;
+  background:#1f1f1f;
+  color:white;
+  font-size:18px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.orientation .active{
+  background:#e11d1d;
+}
+
+.inputs{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+  margin-bottom:30px;
+}
+
+.inputs input{
+  width:100%;
+  padding:18px;
+  border-radius:20px;
+  border:1px solid #333;
+  background:#151515;
+  color:white;
+  text-align:center;
+  font-size:28px;
+  font-weight:bold;
+}
+
+.main-buttons{
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+
+.main-buttons button{
+  padding:20px;
+  border:none;
+  border-radius:20px;
+  font-size:22px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.generate{
+  background:linear-gradient(to right,#dc2626,#7f1d1d);
+  color:white;
+}
+
+.download{
+  background:white;
+  color:black;
+}
+
+.preview-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:30px;
+}
+
+.preview-top h2{
+  font-size:50px;
+}
+
+.preview-top p{
+  color:#777;
+  margin-top:10px;
+}
+
+.counter{
+  background:#e11d1d;
+  padding:15px 25px;
+  border-radius:20px;
+  font-size:24px;
+  font-weight:bold;
+}
+
+.preview-area{
+  width:100%;
+  min-height:700px;
+  background:black;
+  border-radius:30px;
+  border:1px solid #222;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:25px;
+}
+
+.empty{
+  text-align:center;
+  color:#666;
+}
+
+.empty div{
+  font-size:120px;
+}
+
+.empty h3{
+  font-size:38px;
+  margin-top:20px;
+}
+
+.grid-preview{
+  width:100%;
+  max-width:900px;
+  display:grid;
+  gap:8px;
+  background:white;
+  padding:10px;
+}
+
+.grid-item{
+  background:white;
+  position:relative;
+  overflow:hidden;
+  aspect-ratio:1/1.4;
+  border:1px solid #ddd;
+  padding:10px;
+}
+
+.image-piece{
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  position:relative;
+}
+
+.image-piece img{
+  position:absolute;
+  top:0;
+  left:0;
+}
+
+.number{
+  position:absolute;
+  top:15px;
+  left:15px;
+  background:#e11d1d;
+  color:white;
+  padding:6px 12px;
+  border-radius:12px;
+  font-size:12px;
+  font-weight:bold;
+  z-index:10;
+}
+
+@media(max-width:1000px){
+
+  .container{
+    grid-template-columns:1fr;
+  }
+
+  header{
+    flex-direction:column;
+    gap:20px;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+  <div class="logo">
+    <h1><span>SDM</span> PRINT</h1>
+    <p>Divida • Imprima • Monte</p>
+  </div>
+
+  <div class="contact">
+    <small>Suporte</small>
+    <h2>98 98527-1086</h2>
+  </div>
+
+</header>
+
+<div class="container">
+
+  <div class="sidebar">
+
+    <h2>
+      Transforme sua arte em painel A4
+    </h2>
+
+    <p>
+      Faça upload da sua arte e divida automaticamente em folhas.
+    </p>
+
+    <label class="upload">
+
+      <div class="upload-content">
+        <div>⬆</div>
+        <h3>Enviar Arquivo</h3>
+        <p>PNG, JPG ou PDF</p>
+      </div>
+
+      <input type="file" id="fileInput">
+
+    </label>
+
+    <div class="section-title">
+      Quantidade Horizontal e Vertical
+    </div>
+
+    <div class="inputs">
+
+      <input type="number" id="horizontal" value="2" min="1">
+
+      <input type="number" id="vertical" value="2" min="1">
+
+    </div>
+
+    <div class="main-buttons">
+
+      <button class="generate">
+        GERAR PAINEL
+      </button>
+
+      <button class="download">
+        BAIXAR PDF
+      </button>
+
+    </div>
+
+  </div>
+
+  <div class="preview">
+
+    <div class="preview-top">
+
+      <div>
+        <h2>Pré-visualização</h2>
+
+        <p>
+          Veja como o painel será dividido.
+        </p>
+      </div>
+
+      <div class="counter" id="counter">
+        4 Folhas
+      </div>
+
+    </div>
+
+    <div class="preview-area" id="previewArea">
+
+      <div class="empty">
+        <div>🖼</div>
+        <h3>Sua arte aparecerá aqui</h3>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+const fileInput = document.getElementById('fileInput')
+const previewArea = document.getElementById('previewArea')
+const horizontal = document.getElementById('horizontal')
+const vertical = document.getElementById('vertical')
+const counter = document.getElementById('counter')
+
+let imageUrl = ''
+
+function renderPreview(){
+
+  if(!imageUrl) return
+
+  const h = parseInt(horizontal.value)
+  const v = parseInt(vertical.value)
+
+  counter.innerText = `${h * v} Folhas`
+
+  let html = `
+    <div 
+      class="grid-preview"
+      style="
+        grid-template-columns:repeat(${h},1fr);
+      "
+    >
+  `
+
+  for(let row = 0; row < v; row++){
+
+    for(let col = 0; col < h; col++){
+
+      const index = row * h + col + 1
+
+      html += `
+      
+      <div class="grid-item">
+
+        <div class="number">
+          ${index}
+        </div>
+
+        <div class="image-piece">
+
+          <img
+            src="${imageUrl}"
+            style="
+              width:${h * 100}%;
+              height:${v * 100}%;
+
+              transform:
+                translate(
+                  -${col * 100}%,
+                  -${row * 100}%
+                );
+            "
+          >
+
+        </div>
+
+      </div>
+      `
+    }
+  }
+
+  html += `</div>`
+
+  previewArea.innerHTML = html
+}
+
+fileInput.addEventListener('change', function(e){
+
+  const file = e.target.files[0]
+
+  if(file){
+
+    imageUrl = URL.createObjectURL(file)
+
+    renderPreview()
+  }
+
+})
+
+horizontal.addEventListener('input', renderPreview)
+vertical.addEventListener('input', renderPreview)
+
+</script>
+
+</body>
+</html>
